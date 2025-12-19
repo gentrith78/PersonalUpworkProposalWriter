@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upwork Proposal Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Upwork Proposal Generator</h1>
+            <p>Generate professional proposals using AI-powered workflow</p>
+        </header>
+
+        <!-- Input Form -->
+        <section class="form-section">
+            <form id="proposalForm">
+                <div class="form-group">
+                    <label for="jobTitle">Job Title <span class="required">*</span></label>
+                    <input type="text" id="jobTitle" name="jobTitle" required placeholder="e.g., Software Engineer / Automation Specialist">
+                </div>
+
+                <div class="form-group">
+                    <label for="jobDescription">Job Description <span class="required">*</span></label>
+                    <textarea id="jobDescription" name="jobDescription" required rows="8" placeholder="Paste the full job description here..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="userInstructions">User Instructions (Optional)</label>
+                    <textarea id="userInstructions" name="userInstructions" rows="4" placeholder="Add any specific strategy or requirements..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="isInvite">Is Invite</label>
+                    <select id="isInvite" name="isInvite">
+                        <option value="No" selected>No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="questions">Questions (Optional)</label>
+                    <textarea id="questions" name="questions" rows="4" placeholder="Enter one question per line..."></textarea>
+                    <small>One question per line</small>
+                </div>
+
+                <button type="submit" id="generateBtn" class="btn btn-primary">
+                    <span id="generateBtnText">Generate Proposal</span>
+                    <span id="generateBtnLoader" class="loader" style="display: none;"></span>
+                </button>
+            </form>
+
+            <div id="errorBox" class="error-box" style="display: none;"></div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section" style="display: none;">
+            <!-- Proposal -->
+            <div id="proposalContainer" class="result-card" style="display: none;">
+                <h2>Proposal</h2>
+                <div class="proposal-html-container" id="proposalHtmlContainer"></div>
+                <div class="form-group">
+                    <label for="proposalCopy">Proposal Text (Copy-friendly)</label>
+                    <textarea id="proposalCopy" readonly rows="15" class="copy-textarea"></textarea>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="copyProposalText()">Copy Proposal Text</button>
+                    <button class="btn btn-secondary" onclick="copyProposalHtml()">Copy Proposal HTML</button>
+                </div>
+            </div>
+
+            <!-- Questions & Answers -->
+            <div id="qaContainer" class="result-card" style="display: none;">
+                <h2>Questions & Answers</h2>
+                <div id="qaList"></div>
+                <button class="btn btn-secondary" onclick="copyAllAnswers()">Copy All Answers</button>
+            </div>
+
+            <!-- Hooks -->
+            <div id="hooksContainer" class="result-card" style="display: none;">
+                <h2>Hooks</h2>
+                <ul id="hooksList"></ul>
+                <button class="btn btn-secondary" onclick="copyHooks()">Copy Hooks</button>
+            </div>
+
+            <!-- Job + Categorization Summary -->
+            <div id="categorizationContainer" class="result-card" style="display: none;">
+                <h2>Job & Categorization Summary</h2>
+                <div id="categorizationContent"></div>
+            </div>
+
+            <!-- Experiences -->
+            <details id="experiencesContainer" class="result-card" style="display: none;">
+                <summary><h2 style="display: inline;">Experiences</h2></summary>
+                <div id="experiencesList"></div>
+            </details>
+
+            <!-- Portfolios -->
+            <details id="portfoliosContainer" class="result-card" style="display: none;">
+                <summary><h2 style="display: inline;">Portfolios</h2></summary>
+                <div id="portfoliosList"></div>
+            </details>
+
+            <!-- Services -->
+            <details id="servicesContainer" class="result-card" style="display: none;">
+                <summary><h2 style="display: inline;">Services</h2></summary>
+                <div id="servicesList"></div>
+            </details>
+
+            <!-- Revision Section -->
+            <div class="result-card revision-section">
+                <h2>Revision</h2>
+                <div class="form-group">
+                    <label for="revisionInstructions">Revision Instructions (Optional)</label>
+                    <textarea id="revisionInstructions" name="revisionInstructions" rows="4" placeholder="Enter revision instructions..."></textarea>
+                </div>
+                <button id="regenerateBtn" class="btn btn-primary" onclick="handleRegenerate()" disabled>
+                    Regenerate with Revisions
+                </button>
+            </div>
+        </section>
+    </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="loader-large"></div>
+                <h2 id="loadingTitle">Generating Proposal...</h2>
+                <p id="loadingStatus">This may take 2-3 minutes. Please wait...</p>
+                <div id="elapsedTime" class="elapsed-time"></div>
+            </div>
+        </div>
+
+        <script src="app.js"></script>
+    </body>
+</html>
+
